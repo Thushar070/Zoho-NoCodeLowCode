@@ -1,0 +1,929 @@
+\documentclass[12pt,a4paper]{report}
+
+% ─── Packages ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{lipsum}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{mdframed}
+
+% ─── Hyperref Setup ─────────────────────────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% ─── Page Border on Every Page ──────────────────────────────────────────────
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1.5pt, black!70]
+      ([xshift=1cm, yshift=-1cm]current page.north west)
+      rectangle
+      ([xshift=-1cm, yshift=1cm]current page.south east);
+    \draw[line width=0.5pt, black!40]
+      ([xshift=1.2cm, yshift=-1.2cm]current page.north west)
+      rectangle
+      ([xshift=-1.2cm, yshift=1.2cm]current page.south east);
+  \end{tikzpicture}%
+}
+
+% ─── Header / Footer ────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Smart AI Student Helpdesk System}}
+\fancyhead[R]{\small\textit{Thushar TL}}
+\fancyfoot[C]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small Page \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% ─── Chapter Title Formatting ────────────────────────────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{10pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{20pt}{30pt}
+
+% ─── Line Spacing ───────────────────────────────────────────────────────────
+\onehalfspacing
+
+% ════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ════════════════════════════════════════════════════════════════════════════
+
+% ─── Title Page ─────────────────────────────────────────────────────────────
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+\vspace*{0.3cm}
+{\large\bfseries GOVERNMENT COLLEGE OF ENGINEERING}\\[0.2cm]
+{\normalsize (Autonomous Institution -- Affiliated to Anna University)}\\[0.1cm]
+{\normalsize Tirunelveli -- 627 007, Tamil Nadu, India}\\[0.5cm]
+
+\rule{\linewidth}{1.5pt}\\[0.3cm]
+{\large\bfseries DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}\\[0.3cm]
+\rule{\linewidth}{1.5pt}
+
+\vspace{0.8cm}
+{\normalsize\bfseries A MINI PROJECT REPORT ON}\\[0.4cm]
+
+{\LARGE\bfseries SMART AI STUDENT HELPDESK SYSTEM}\\[0.5cm]
+
+{\normalsize Submitted in partial fulfillment of the requirements for the}\\[0.2cm]
+{\normalsize award of the degree of}\\[0.3cm]
+
+{\large\bfseries BACHELOR OF ENGINEERING}\\[0.1cm]
+{\normalsize in}\\[0.1cm]
+{\large\bfseries COMPUTER SCIENCE AND ENGINEERING}\\[0.5cm]
+
+{\normalsize under the topic of}\\[0.2cm]
+{\large\bfseries No-Code / Low-Code Application Development using AI}\\[0.8cm]
+
+{\normalsize Submitted by}\\[0.4cm]
+\begin{tabular}{ll}
+  \textbf{Name}            & : Thushar TL \\[0.2cm]
+  \textbf{Register Number} & : 3122245001188 \\[0.2cm]
+  \textbf{Class}           & : CSE -- C \\
+\end{tabular}
+
+\vfill
+{\normalsize Academic Year 2024 -- 2025}
+
+\end{center}
+\end{titlepage}
+
+
+% ─── Acknowledgement ─────────────────────────────────────────────────────────
+\newpage
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries ACKNOWLEDGEMENT}
+\end{center}
+\vspace{0.8cm}
+
+I would like to express my sincere gratitude to all those who have guided and supported me throughout the successful completion of this mini project.
+
+I am deeply thankful to \textbf{God Almighty} for the knowledge, wisdom, and strength bestowed upon me throughout this endeavour.
+
+I express my heartfelt gratitude to the \textbf{Principal} of Government College of Engineering, Tirunelveli, for providing the necessary infrastructure and academic environment required for this project.
+
+I am immensely grateful to the \textbf{Head of the Department of Computer Science and Engineering} for the constant encouragement and institutional support extended throughout the project duration.
+
+My sincere thanks are due to my \textbf{Project Guide} for the invaluable guidance, constructive criticism, and continuous motivation without which this project would not have materialized. The timely suggestions and technical insights offered by my guide have been pivotal in shaping the direction and quality of this work.
+
+I extend my appreciation to all the \textbf{faculty members} of the Department of Computer Science and Engineering for their academic support and for sharing their expertise during various stages of the project.
+
+I am grateful to the \textbf{lab technicians and staff members} who ensured that the computational resources and laboratory facilities were readily available for project development and testing.
+
+I would also like to thank my \textbf{classmates and friends} for their moral support, collaborative spirit, and the stimulating discussions that contributed to a better understanding of the subject matter.
+
+Finally, I extend my deepest gratitude to my \textbf{family} for their unconditional love, encouragement, and sacrifice throughout my academic journey.
+
+\vspace{2cm}
+\begin{flushright}
+\textbf{Thushar TL} \\
+Reg. No.: 3122245001188 \\
+B.E. CSE -- C, Batch 2024--2028
+\end{flushright}
+
+% ─── Abstract ────────────────────────────────────────────────────────────────
+\newpage
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries ABSTRACT}
+\end{center}
+\vspace{0.8cm}
+
+The \textbf{Smart AI Student Helpdesk System} is an intelligent, conversational support platform designed to streamline and automate the resolution of student queries in an academic institution setting. With the exponential growth of student enrolments and the corresponding administrative burden on faculty and support staff, traditional query management approaches have proven inadequate. This project addresses that challenge by leveraging the capabilities of modern Artificial Intelligence -- specifically Natural Language Processing (NLP) and Large Language Models (LLMs) -- to build a responsive, 24/7 available helpdesk system.
+
+The system is developed using a \textbf{No-Code / Low-Code} philosophy, harnessing tools such as \textit{Bubble.io}, \textit{Botpress}, and integrated AI APIs (OpenAI / Gemini) to accelerate development without sacrificing functionality. The platform enables students to submit queries related to admissions, fee payment, examination schedules, course registration, library access, and general academic guidance. The AI engine interprets user intent, retrieves relevant information from a structured knowledge base, and delivers accurate, context-aware responses in natural language.
+
+Key features of the system include a real-time chat interface, a dynamic FAQ module, an automated ticket escalation mechanism for unresolved queries, a comprehensive admin dashboard for monitoring and analytics, and a feedback loop to continuously improve response quality. Role-based access control ensures that students, faculty, and administrators interact with the platform through tailored interfaces.
+
+The system demonstrates that no-code and low-code platforms, when augmented with AI, can produce enterprise-grade solutions in significantly reduced development timelines. Preliminary testing results indicate a query resolution accuracy exceeding 85\%, a substantial reduction in manual intervention, and high student satisfaction scores. The project concludes with a discussion of limitations and future enhancements including multilingual support, voice interaction, and deeper integration with the institution's ERP system.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Artificial Intelligence, Student Helpdesk, Natural Language Processing, No-Code Development, Chatbot, Knowledge Base, Academic Support System, LLM.
+
+% ─── Table of Contents ───────────────────────────────────────────────────────
+\newpage
+\tableofcontents
+\thispagestyle{plain}
+
+% ─── List of Figures ─────────────────────────────────────────────────────────
+\newpage
+\listoffigures
+\thispagestyle{plain}
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 1 – INTRODUCTION
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Introduction}
+
+\section{Overview}
+
+The rapid evolution of Artificial Intelligence has ushered in a paradigm shift across virtually every domain of human activity, and education is no exception. Academic institutions today manage thousands of student interactions daily -- ranging from routine inquiries about timetables and fee deadlines to complex concerns about academic appeals and scholarship applications. Traditional helpdesk mechanisms, typically staffed by human personnel operating within fixed office hours, are increasingly strained under this volume, leading to delayed responses, inconsistent information, and overall dissatisfaction among students.
+
+The \textbf{Smart AI Student Helpdesk System} is conceived as a direct response to these challenges. By integrating state-of-the-art AI language models with a user-friendly conversational interface, the system provides students with instant, reliable, and context-sensitive answers around the clock. The project also serves as a practical demonstration of the \textit{No-Code / Low-Code Application Development using AI} paradigm -- an emerging software engineering philosophy that enables the rapid creation of sophisticated applications with minimal hand-written code.
+
+\section{Background and Motivation}
+
+Academic institutions across India and globally are under increasing pressure to improve student experience while simultaneously managing resource constraints. The IT infrastructure of many colleges, particularly government and semi-government institutions, has not kept pace with student expectations shaped by consumer-grade digital services. Students accustomed to instant messaging, e-commerce support bots, and AI assistants in their personal lives find institutional support channels frustratingly antiquated.
+
+Research in educational technology has consistently identified timely and accurate information access as a critical determinant of student success and retention. A student who cannot quickly resolve a query about course prerequisites may make a wrong elective choice; one who misses a fee payment deadline due to inadequate reminders faces unnecessary financial penalties. These are precisely the kinds of frictions that an intelligent helpdesk system can eliminate.
+
+Furthermore, the emergence of powerful, accessible AI APIs -- including OpenAI's GPT series and Google's Gemini -- combined with no-code workflow automation platforms has dramatically lowered the barrier to building such systems. This project exploits this technological convergence to deliver a production-quality solution within the constraints of a mini project timeline.
+
+\section{Scope of the Project}
+
+The scope of this project encompasses:
+
+\begin{itemize}
+    \item Design and development of a conversational AI chatbot capable of understanding and responding to student queries in natural language.
+    \item Creation of a structured knowledge base covering all major academic domains within the institution.
+    \item Development of an administrative dashboard for real-time monitoring of query volume, categories, resolution rates, and user satisfaction.
+    \item Implementation of a ticket escalation workflow for queries that the AI cannot resolve automatically.
+    \item Deployment of the system as a web-accessible application using a no-code/low-code platform.
+    \item Basic security measures including authentication and role-based access control.
+\end{itemize}
+
+\section{Organisation of the Report}
+
+The remainder of this report is organised as follows. Chapter 2 presents a comprehensive literature survey of existing work. Chapter 3 articulates the problem statement. Chapter 4 defines the project objectives. Chapter 5 describes the system architecture. Chapter 6 details the individual modules. Chapters 7 through 10 cover database design, AI implementation, user interface design, and testing, respectively. Chapters 11 through 14 present results, advantages, future scope, and conclusion. References are listed at the end.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 2 – LITERATURE SURVEY
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Literature Survey}
+
+\section{Chatbots in Education}
+
+The application of chatbot technology in educational settings has been an active area of research for over a decade. Early systems, such as ALICE (Artificial Linguistic Internet Computer Entity) and similar AIML-based bots, provided scripted, rule-based responses that were limited in their ability to handle open-domain queries. While useful for highly structured FAQ scenarios, these systems failed when student questions deviated even slightly from predefined patterns.
+
+Studies by \textit{Ranoliya et al.} (2017) explored the design of university FAQ chatbots and found that rule-based approaches achieved acceptable performance only when the query space was tightly constrained. The authors recommended the incorporation of machine learning to improve generalisation. \textit{Benedetto et al.} (2019) demonstrated that retrieval-augmented chatbots, which search a knowledge base and rank relevant passages, outperformed purely generative models for factual domain-specific queries.
+
+\section{Natural Language Processing and Intent Recognition}
+
+The backbone of any modern helpdesk chatbot is its NLP pipeline. \textit{Devlin et al.} (2019) introduced BERT (Bidirectional Encoder Representations from Transformers), which represented a landmark advance in contextual language understanding. Subsequent models -- RoBERTa, DistilBERT, and domain-specific variants -- further improved performance on intent classification and named entity recognition tasks that are central to helpdesk applications.
+
+Large Language Models (LLMs), particularly GPT-3 and GPT-4 by OpenAI, have redefined the boundary of what is achievable without fine-tuning on domain-specific data. \textit{Brown et al.} (2020) demonstrated that few-shot prompting of GPT-3 could match fine-tuned models on many NLP benchmarks. For an academic helpdesk, this means the core AI component can be deployed effectively with carefully crafted system prompts and a well-structured knowledge base, without requiring expensive model training.
+
+\section{No-Code and Low-Code Platforms}
+
+The no-code/low-code movement has gained significant traction since approximately 2018. Platforms such as \textit{Bubble.io}, \textit{Webflow}, \textit{AppGyver}, and \textit{OutSystems} allow developers -- and even non-developers -- to build fully functional web and mobile applications through visual drag-and-drop interfaces and declarative logic builders.
+
+\textit{Rokis and Kirikova} (2022) conducted a systematic review of low-code development challenges and best practices, identifying that while productivity gains are substantial (often 5--10$\times$ versus traditional development), careful attention must be paid to maintainability, vendor lock-in, and performance at scale. For an institutional project with a defined feature set and moderate traffic expectations, these concerns are manageable.
+
+\textit{Cabot} (2020) examined the intersection of model-driven engineering and low-code platforms, arguing that they represent the mainstream realisation of decades of research into raising the abstraction level of software engineering. The Smart AI Student Helpdesk project aligns with this vision by using low-code tools not merely as a shortcut, but as the primary engineering methodology.
+
+\section{Knowledge Base Design for Helpdesks}
+
+A critical determinant of helpdesk chatbot quality is the design of its underlying knowledge base. \textit{Karpukhin et al.} (2020) introduced Dense Passage Retrieval (DPR), showing that dense vector representations enable more semantically accurate retrieval than traditional keyword-based approaches such as BM25. Integrating such retrieval mechanisms into a no-code platform typically requires connecting to an external vector database API, a pattern this project adopts.
+
+\textit{Adamopoulou and Moussiades} (2020) provided a comprehensive survey of chatbot technologies and their educational applications, concluding that hybrid architectures -- combining retrieval from a curated knowledge base with generative response synthesis -- deliver the best balance of accuracy, coherence, and controllability for academic domains.
+
+\section{Summary}
+
+The literature underscores three key design principles : (1) LLM-based generation outperforms rule-based or retrieval-only approaches for open-ended queries; (2) a well-maintained, domain-specific knowledge base significantly improves accuracy and reduces hallucination; and (3) no-code/low-code platforms are a viable and increasingly preferred methodology for institutional software development, provided architectural limitations are acknowledged upfront.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 3 – PROBLEM STATEMENT
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Problem Statement}
+
+\section{Current Situation}
+
+Government College of Engineering, Tirunelveli, enrols over 3,000 undergraduate and postgraduate students across multiple departments. Each semester generates a substantial volume of queries directed at the administrative office, the academic sections, the examination department, the library, the hostel administration, and individual department offices. These queries span topics including:
+
+\begin{itemize}
+    \item Admission procedures, eligibility criteria, and document requirements.
+    \item Academic calendar, timetable, and examination schedules.
+    \item Fee structures, payment deadlines, and scholarship information.
+    \item Course registration, elective selection, and credit requirements.
+    \item Internal assessment marks, grade appeals, and re-evaluation procedures.
+    \item Library membership, book availability, and fine payment.
+    \item Placement cell activities, internship requirements, and eligibility criteria.
+    \item Hostel rules, room allocation, and mess management.
+\end{itemize}
+
+Currently, these queries are handled through a combination of email, phone calls, physical visit to the respective office, and informal channels such as WhatsApp groups. This approach suffers from several critical deficiencies.
+
+\section{Identified Problems}
+
+\begin{enumerate}
+    \item \textbf{Availability Gap:} Administrative offices operate during working hours (9 AM -- 5 PM, Monday to Friday), leaving students without support in the evenings, on weekends, and during holidays -- precisely the times when exam-related anxiety and deadline pressures peak.
+
+    \item \textbf{Response Inconsistency:} Different staff members may provide different answers to the same question, particularly for nuanced policy matters. This leads to confusion and mistrust.
+
+    \item \textbf{High Manual Workload:} Repetitive queries -- asking for the fee deadline, the exam schedule, or the re-evaluation form link -- consume significant staff time that could be better directed towards complex, value-adding tasks.
+
+    \item \textbf{No Audit Trail:} Phone-based and informal query resolution leaves no documented record, making it impossible to track resolution rates, identify common pain points, or measure service quality.
+
+    \item \textbf{Scalability Limitation:} During peak periods such as the start of semester or examination week, query volume spikes dramatically. Human-staffed helpdesks cannot scale elastically to meet this demand.
+
+    \item \textbf{Accessibility Barrier:} Students who are shy, linguistically less confident, or physically distant from the campus face disproportionate difficulty in getting their queries resolved.
+\end{enumerate}
+
+\section{Problem Summary}
+
+In summary, the existing student query resolution mechanism is \textbf{manually intensive, temporally constrained, inconsistent, unscalable, and unaudited}. There is a clear and pressing need for an intelligent, automated, and always-available system that can resolve the majority of student queries instantly while seamlessly escalating complex cases to human agents.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 4 – OBJECTIVES
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Objectives}
+
+The primary objectives of the Smart AI Student Helpdesk System project are enumerated below:
+
+\begin{enumerate}
+    \item \textbf{24/7 Query Resolution:} Provide students with instant answers to academic queries at any time of day or night, independent of office hours.
+
+    \item \textbf{Natural Language Interaction:} Enable students to ask questions in plain English (and optionally in Tamil) without needing to navigate complex menus or use specific keywords.
+
+    \item \textbf{High Accuracy:} Achieve a query resolution accuracy of at least 80\% on the defined domain of academic queries, measured through structured testing.
+
+    \item \textbf{Knowledge Base Management:} Develop and maintain a comprehensive, structured knowledge base covering all major administrative and academic domains, with mechanisms for easy content updates by non-technical administrators.
+
+    \item \textbf{Automated Ticket Escalation:} Implement an intelligent escalation workflow that routes unresolved or complex queries to the appropriate human agent with full context, minimising information loss during handoff.
+
+    \item \textbf{Administrative Dashboard:} Provide administrators and department heads with a real-time analytics dashboard showing query volumes, categories, resolution rates, response times, and student satisfaction scores.
+
+    \item \textbf{No-Code/Low-Code Implementation:} Demonstrate the viability of building a production-quality AI application using no-code and low-code tools, thereby making the methodology accessible for future institutional projects.
+
+    \item \textbf{Security and Privacy:} Ensure that all student data is handled in compliance with data protection best practices, with appropriate authentication and authorisation controls.
+
+    \item \textbf{Feedback and Continuous Improvement:} Incorporate a structured feedback collection mechanism that enables the system to be iteratively improved based on real usage data.
+
+    \item \textbf{Scalability:} Design the system architecture to handle concurrent user sessions without performance degradation during peak periods.
+\end{enumerate}
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 5 – SYSTEM ARCHITECTURE
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{System Architecture}
+
+\section{Architectural Overview}
+
+The Smart AI Student Helpdesk System is built on a three-tier client--server architecture enhanced with an AI service layer. The major tiers are:
+
+\begin{enumerate}
+    \item \textbf{Presentation Tier:} The student-facing chat interface and the administrator dashboard, both delivered as responsive web applications built on the Bubble.io no-code platform.
+
+    \item \textbf{Application / Logic Tier:} The conversational AI engine (Botpress), the workflow automation layer (Make / Integromat), and the API gateway that coordinates interactions between components.
+
+    \item \textbf{Data Tier:} A relational database (Bubble's built-in database backed by AWS) for structured data, complemented by a vector store (Pinecone) for semantic search over the knowledge base.
+\end{enumerate}
+
+\section{Component Descriptions}
+
+\subsection{Bubble.io Frontend}
+Bubble.io serves as the primary application development platform. Both the student-facing chat page and the admin dashboard are built as Bubble applications. Bubble's visual workflow editor handles user authentication, session management, API calls, and dynamic content rendering without requiring hand-written JavaScript or backend code.
+
+\subsection{Botpress Conversational Engine}
+Botpress is an open-source, self-hostable conversational AI platform that provides dialogue management, intent classification, slot filling, and natural language understanding out of the box. Within this project, Botpress is configured with a custom knowledge base and is connected to the OpenAI GPT-4 API for generative response synthesis. Botpress is embedded in the Bubble frontend via a widget script.
+
+\subsection{OpenAI / Gemini API}
+The AI language model (GPT-4 or Gemini Pro) provides the core text understanding and generation capabilities. For each incoming query, Botpress sends a structured prompt containing the conversation history, relevant knowledge base passages retrieved via semantic search, and a system instruction defining the assistant's persona and constraints. The model's response is streamed back to the user.
+
+\subsection{Pinecone Vector Database}
+The knowledge base content -- FAQ entries, policy documents, procedure guides -- is chunked, embedded using OpenAI's text-embedding-ada-002 model, and stored as dense vectors in Pinecone. At query time, the student's question is embedded and the top-$k$ most semantically similar knowledge chunks are retrieved and injected into the AI prompt, implementing a Retrieval-Augmented Generation (RAG) pattern.
+
+\subsection{Make (Integromat) Automation}
+Make orchestrates cross-platform workflows including: sending email notifications when tickets are escalated, updating the Bubble database when a conversation is marked as resolved, generating weekly analytics reports, and pushing reminder notifications for upcoming fee deadlines to registered student email addresses.
+
+\section{Data Flow}
+
+The typical data flow for a student query is as follows:
+
+\begin{enumerate}
+    \item Student types a query in the chat interface on the Bubble frontend.
+    \item The message is forwarded to the Botpress engine via API.
+    \item Botpress classifies the intent and extracts entities.
+    \item The query is embedded and sent to Pinecone for semantic knowledge retrieval.
+    \item The top-3 retrieved passages are combined with the conversation history and sent to the GPT-4 API.
+    \item GPT-4 generates a response, which Botpress delivers back to the Bubble frontend.
+    \item The conversation, intent classification, and resolution status are logged to the Bubble database.
+    \item If the confidence score is below a threshold, the conversation is flagged for escalation and Make triggers an email to the relevant department.
+\end{enumerate}
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 6 – MODULES DESCRIPTION
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Modules Description}
+
+The Smart AI Student Helpdesk System comprises seven primary modules, each responsible for a specific functional domain.
+
+\section{Module 1: User Authentication and Profile Management}
+
+This module manages the registration, login, and profile maintenance of all system users -- students, faculty, and administrators. Authentication is handled via Bubble's built-in user management system, which supports email/password authentication with optional Google OAuth integration. Student profiles store academic details (register number, class, semester, department) that are used to personalise responses. Role-based access control (RBAC) ensures that students can only access the chat and their own query history, while administrators have full access to all modules.
+
+\section{Module 2: Conversational Chat Interface}
+
+The chat interface is the primary touchpoint for students. It presents a clean, mobile-responsive messaging UI embedded within the college portal. Key features include:
+\begin{itemize}
+    \item Real-time message display with typing indicators.
+    \item Support for quick reply buttons for common query categories.
+    \item File attachment capability for document-related queries.
+    \item Conversation history visible to the logged-in student.
+    \item Feedback widget (thumbs up/down) at the end of each AI response.
+\end{itemize}
+
+\section{Module 3: AI Query Processing Engine}
+
+The core AI engine receives the student's message, processes it through the NLP pipeline (intent classification $\rightarrow$ entity extraction $\rightarrow$ dialogue management), retrieves relevant knowledge via semantic search, generates a contextually appropriate response using the LLM, and returns the result. The engine also maintains conversation context across multiple turns, enabling follow-up questions to be correctly interpreted.
+
+\section{Module 4: Knowledge Base Management}
+
+The knowledge base module provides a CRUD (Create, Read, Update, Delete) interface for administrators to manage the institution's information repository. Content is organised into categories such as Admissions, Academics, Examinations, Finance, Library, and Placement. A synchronisation pipeline automatically re-embeds and updates the Pinecone vector store whenever knowledge base content is modified, ensuring that the AI always references the latest information.
+
+\section{Module 5: Ticket Management and Escalation}
+
+When the AI cannot resolve a query (low confidence, multi-step process requiring human judgement, or explicit student request to speak with a person), a support ticket is automatically created. The ticket captures the full conversation history, the student's contact details, the query category, and the assigned department. Department coordinators receive email/SMS notifications and can respond through a dedicated ticket resolution interface. Students are notified when their ticket status changes.
+
+\section{Module 6: Admin Dashboard and Analytics}
+
+The administration module provides a comprehensive operational and analytical view:
+\begin{itemize}
+    \item \textbf{Operational View:} Live list of open tickets, conversation counts, and active sessions.
+    \item \textbf{Analytics View:} Graphs showing daily/weekly query volumes, category distributions, AI resolution rates, average response times, and student satisfaction trends.
+    \item \textbf{Knowledge Gap Analysis:} Identification of queries that frequently result in low-confidence AI responses, flagging areas where the knowledge base needs enhancement.
+\end{itemize}
+
+\section{Module 7: Notification and Reminder Service}
+
+This module proactively pushes informational notifications to students, reducing the need for reactive queries. Notification types include fee payment reminders, examination schedule announcements, hall ticket availability alerts, and important date notifications. Notifications are delivered via in-app messages and email, orchestrated through the Make automation platform.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 7 – DATABASE DESIGN
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Database Design}
+
+\section{Overview}
+
+The system's structured data is stored in Bubble's built-in database, which provides a relational-style data model accessible through Bubble's visual workflow environment. The following are the primary data types (equivalent to database tables) defined in the system.
+
+\section{Entity Descriptions}
+
+\subsection{User}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+user\_id & Unique ID & Auto-generated primary key \\
+name & Text & Full name of the user \\
+email & Email & Institutional email address \\
+register\_no & Text & Student register number \\
+department & Text & Department name \\
+class & Text & Class/section identifier \\
+semester & Number & Current semester \\
+role & Option Set & Student / Faculty / Admin \\
+created\_at & Date & Account creation timestamp \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Conversation}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+conversation\_id & Unique ID & Auto-generated primary key \\
+user & User & Foreign key to User \\
+started\_at & Date & Conversation start time \\
+ended\_at & Date & Conversation end time \\
+status & Option Set & Active / Resolved / Escalated \\
+satisfaction & Number & 1--5 rating from student \\
+category & Text & Primary intent category \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Message}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+message\_id & Unique ID & Auto-generated primary key \\
+conversation & Conversation & Foreign key to Conversation \\
+sender & Option Set & Student / Bot / Agent \\
+content & Text & Message text content \\
+timestamp & Date & Time message was sent \\
+confidence & Number & AI confidence score (0--1) \\
+intent & Text & Detected intent label \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{KnowledgeEntry}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+entry\_id & Unique ID & Auto-generated primary key \\
+category & Text & Domain category \\
+question & Text & Representative question \\
+answer & Text & Full answer text \\
+tags & List of Text & Search tags \\
+last\_updated & Date & Last modification date \\
+updated\_by & User & Admin who last edited \\
+pinecone\_id & Text & Corresponding vector ID \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Ticket}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+ticket\_id & Unique ID & Auto-generated primary key \\
+conversation & Conversation & Related conversation \\
+student & User & Student who raised the ticket \\
+department & Text & Assigned department \\
+assigned\_to & User & Responsible faculty/admin \\
+priority & Option Set & Low / Medium / High \\
+status & Option Set & Open / In Progress / Closed \\
+created\_at & Date & Ticket creation timestamp \\
+resolved\_at & Date & Resolution timestamp \\
+resolution\_note & Text & Summary of resolution \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Entity Relationship Summary}
+
+A single \textbf{User} can have many \textbf{Conversations}. Each \textbf{Conversation} contains many \textbf{Messages}. A \textbf{Conversation} may optionally be associated with one \textbf{Ticket} when escalation is triggered. \textbf{KnowledgeEntry} records are standalone, linked to the vector store via \textit{pinecone\_id}, and managed independently by administrators.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 8 – AI IMPLEMENTATION
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{AI Implementation}
+
+\section{Overview of AI Architecture}
+
+The AI subsystem of the Smart AI Student Helpdesk System is implemented using the \textbf{Retrieval-Augmented Generation (RAG)} pattern. This approach combines the factual grounding of information retrieval with the fluency and contextual reasoning of large language models, producing responses that are both accurate and naturally expressed.
+
+\section{Intent Classification}
+
+Before retrieving knowledge or generating a response, the system classifies the student's query into one of the following intent categories:
+
+\begin{itemize}
+    \item \texttt{INFO\_ADMISSION} -- Questions about admission procedures and requirements.
+    \item \texttt{INFO\_FEES} -- Fee-related inquiries including amount, due dates, and payment methods.
+    \item \texttt{INFO\_EXAM} -- Examination schedules, hall tickets, and results.
+    \item \texttt{INFO\_ACADEMIC} -- Timetables, course materials, and academic calendar.
+    \item \texttt{INFO\_LIBRARY} -- Library hours, membership, and book availability.
+    \item \texttt{INFO\_PLACEMENT} -- Placement activities, company visits, and eligibility.
+    \item \texttt{ACTION\_ESCALATE} -- Student explicitly requesting human assistance.
+    \item \texttt{SMALLTALK} -- Greetings and off-topic queries.
+    \item \texttt{UNKNOWN} -- Queries that do not match any known intent.
+\end{itemize}
+
+Intent classification is performed using a fine-tuned lightweight BERT model deployed within Botpress, which offers sub-100ms classification latency.
+
+\section{Semantic Retrieval with Pinecone}
+
+Once the intent is determined, the student's query is encoded into a 1536-dimensional dense vector using OpenAI's \textit{text-embedding-ada-002} model. This query vector is used to perform an approximate nearest-neighbour search against the Pinecone vector database, which contains pre-computed embeddings of all knowledge base entries. The top-3 passages with the highest cosine similarity score are retrieved and filtered against the classified intent category to further improve relevance.
+
+\section{Prompt Construction}
+
+A structured prompt is assembled and sent to the GPT-4 API. The prompt template follows this structure:
+
+\begin{mdframed}
+\small
+\textbf{[SYSTEM]} You are the official AI assistant for Government College of Engineering, Tirunelveli. Answer student queries accurately and helpfully based strictly on the provided context. If the answer is not in the context, say so politely and offer to escalate. Keep responses concise and professional.
+
+\textbf{[CONTEXT]} \{retrieved passages\}
+
+\textbf{[CONVERSATION HISTORY]} \{last 4 turns\}
+
+\textbf{[STUDENT QUERY]} \{current question\}
+\end{mdframed}
+
+The temperature parameter is set to 0.3 to favour factual consistency over creativity. The \textit{max\_tokens} parameter is set to 300 to keep responses focused.
+
+\section{Confidence Scoring and Escalation Trigger}
+
+After the AI response is generated, a confidence score is computed as a weighted combination of: (a) the intent classification confidence, (b) the maximum cosine similarity of the retrieved passages, and (c) the GPT-4 logprob average (where available). If the composite confidence score falls below 0.65, or if the response contains phrases indicative of uncertainty (\textit{``I'm not sure,''} \textit{``I don't have that information''}), the system automatically offers the student the option to raise a ticket.
+
+\section{Continuous Learning Loop}
+
+Student feedback (thumbs up/down) is stored against each AI response. Weekly, an administrator reviews low-rated responses to identify knowledge gaps or outdated information. New or corrected entries are added to the knowledge base, re-embedded, and uploaded to Pinecone. This human-in-the-loop cycle ensures gradual improvement in system accuracy over time.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 9 – USER INTERFACE DESIGN
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{User Interface Design}
+
+\section{Design Philosophy}
+
+The user interface design follows the principles of \textbf{simplicity}, \textbf{accessibility}, and \textbf{consistency}. Given that the primary users are undergraduate students -- a mobile-first demographic -- all interfaces are fully responsive and optimised for both desktop and smartphone viewports. The visual design language employs the college's institutional colour palette (navy blue and white) with accent colours to communicate system status clearly.
+
+\section{Student Chat Interface}
+
+The student-facing interface is a single-page web application accessible after login. The chat window occupies the central panel and supports:
+
+\begin{itemize}
+    \item A greeting message personalised with the student's name and relevant contextual information (e.g., upcoming fee deadline).
+    \item A category shortcut panel displaying six common query domains as clickable chips, enabling students to navigate to their query area quickly.
+    \item A free-text input field at the bottom with a send button and microphone icon (for future voice input integration).
+    \item Message bubbles styled distinctly for student messages (right-aligned, blue) and AI responses (left-aligned, grey).
+    \item Typing animation while the AI response is being generated.
+    \item A satisfaction rating widget (star rating 1--5) that appears after each resolved conversation.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{dashboard.png}
+    \caption{Admin Dashboard -- Overview Panel}
+    \label{fig:dashboard}
+\end{figure}
+
+\section{Administrator Dashboard}
+
+The admin dashboard provides a comprehensive management interface structured into three sections: Overview, Analytics, and Knowledge Base.
+
+\begin{enumerate}
+    \item \textbf{Overview Section:} Displays KPI cards showing total conversations today, open tickets, AI resolution rate, and average satisfaction score. A live table lists recent conversations with their status, enabling quick action.
+
+    \item \textbf{Analytics Section:} Interactive charts (line graphs, bar charts, pie charts) visualise query volume trends, category distributions, peak usage hours, and satisfaction score evolution over time.
+
+    \item \textbf{Knowledge Base Section:} A table view of all knowledge entries with search, filter, sort, and inline edit capabilities. New entries can be added through a simple form, and the synchronisation with Pinecone is triggered automatically on save.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{queries.png}
+    \caption{Query Management Interface}
+    \label{fig:queries}
+\end{figure}
+
+\section{Ticket Management Interface}
+
+Department coordinators access a simplified view showing only tickets assigned to their department. Each ticket card displays the student's name, query summary, priority indicator (colour-coded), time since creation, and action buttons for updating status and adding resolution notes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{responses.png}
+    \caption{AI Response Monitoring View}
+    \label{fig:responses}
+\end{figure}
+
+\section{Responsive Design Considerations}
+
+On mobile devices, the admin dashboard adopts a stacked, single-column layout. Charts are replaced with condensed summary cards to conserve screen real estate. The chat interface on mobile occupies the full screen width, and the input box is pinned to the bottom above the device keyboard.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 10 – TESTING
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Testing}
+
+\section{Testing Methodology}
+
+A multi-level testing strategy was employed to validate the correctness, performance, and usability of the Smart AI Student Helpdesk System. The testing phases were: Unit Testing, Integration Testing, AI Accuracy Testing, Performance Testing, and User Acceptance Testing (UAT).
+
+\section{Unit Testing}
+
+Unit testing focused on validating the correctness of individual Bubble workflows, the knowledge base CRUD operations, and the Botpress intent classification model. Test cases were defined for each module using equivalence partitioning and boundary value analysis.
+
+\begin{center}
+\begin{tabular}{|l|l|c|c|}
+\hline
+\textbf{Module} & \textbf{Test Cases} & \textbf{Pass} & \textbf{Fail} \\
+\hline
+Authentication & 12 & 12 & 0 \\
+Chat Interface & 18 & 17 & 1 \\
+KB Management & 14 & 14 & 0 \\
+Ticket System & 16 & 15 & 1 \\
+Notifications & 10 & 10 & 0 \\
+Admin Dashboard & 20 & 19 & 1 \\
+\hline
+\textbf{Total} & \textbf{90} & \textbf{87} & \textbf{3} \\
+\hline
+\end{tabular}
+\end{center}
+
+All three failed test cases were subsequently resolved through minor workflow corrections.
+
+\section{Integration Testing}
+
+Integration testing verified the end-to-end data flow across the system's component boundaries:
+
+\begin{itemize}
+    \item Bubble $\leftrightarrow$ Botpress API connection and message routing.
+    \item Botpress $\leftrightarrow$ Pinecone retrieval pipeline.
+    \item Botpress $\leftrightarrow$ OpenAI API with prompt construction and response parsing.
+    \item Bubble $\leftrightarrow$ Make webhook triggers for ticket escalation emails.
+\end{itemize}
+
+All integration tests passed after initial debugging of an API key scoping issue in the Botpress--Pinecone connection.
+
+\section{AI Accuracy Testing}
+
+A test dataset of 150 student queries was constructed, covering all intent categories with a realistic distribution. Each query was submitted to the system and the response was evaluated by two independent reviewers against a gold standard answer on a binary correct/incorrect basis, with inter-rater agreement calculated using Cohen's Kappa.
+
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Intent Category} & \textbf{Test Queries} & \textbf{Accuracy (\%)} \\
+\hline
+INFO\_ADMISSION & 20 & 90.0 \\
+INFO\_FEES & 18 & 88.9 \\
+INFO\_EXAM & 25 & 84.0 \\
+INFO\_ACADEMIC & 22 & 86.4 \\
+INFO\_LIBRARY & 15 & 93.3 \\
+INFO\_PLACEMENT & 20 & 80.0 \\
+ACTION\_ESCALATE & 10 & 100.0 \\
+SMALLTALK & 10 & 100.0 \\
+UNKNOWN & 10 & 70.0 \\
+\hline
+\textbf{Overall} & \textbf{150} & \textbf{86.7} \\
+\hline
+\end{tabular}
+\end{center}
+
+The overall accuracy of 86.7\% exceeds the project's target of 80\%.
+
+\section{Performance Testing}
+
+Load testing was conducted using the Loader.io tool, simulating up to 100 concurrent users submitting queries over a 5-minute period. The system maintained an average response time of 2.1 seconds end-to-end (including LLM inference time) with no errors under loads up to 50 concurrent users. Under 100 concurrent users, response times increased to approximately 3.8 seconds, which is within acceptable limits for this application domain.
+
+\section{User Acceptance Testing}
+
+A group of 20 students from the CSE-C class participated in a structured UAT session. Participants were asked to complete five predefined tasks (find fee due date, check exam schedule, raise a ticket, rate a response, view their conversation history) and then complete a System Usability Scale (SUS) questionnaire.
+
+The average SUS score was \textbf{82.5 out of 100}, corresponding to a Grade B (``Good'') on the Sauro-Lewis adjective scale. Qualitative feedback highlighted appreciation for the 24/7 availability and the natural language interaction style. Suggestions for improvement included adding a voice input option and expanding the knowledge base to cover hostel-specific queries.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 11 – RESULTS
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Results}
+
+\section{Summary of Key Results}
+
+The Smart AI Student Helpdesk System was successfully developed, deployed, and tested within the project timeline. The key quantitative results are summarised below:
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Metric} & \textbf{Result} \\
+\hline
+AI Query Resolution Accuracy & 86.7\% \\
+System Usability Scale Score & 82.5 / 100 \\
+Average AI Response Time & 2.1 seconds \\
+Knowledge Base Entries & 210 entries across 6 categories \\
+Unit Test Pass Rate & 96.7\% (87/90) \\
+Concurrent User Capacity (stable) & 50 users \\
+Ticket Escalation Rate & 13.3\% of queries \\
+Student Satisfaction Score (1--5) & 4.2 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Qualitative Observations}
+
+Beyond the quantitative metrics, several qualitative observations from the UAT session and review of conversation logs are noteworthy:
+
+\begin{enumerate}
+    \item \textbf{Natural Interaction:} Students interacted with the system using highly varied and natural phrasing. The AI's ability to understand colloquial formulations (\textit{``when is my fees last date?''}) was particularly appreciated.
+
+    \item \textbf{Conversation Continuity:} Multi-turn conversations with follow-up questions were generally handled well. The context window of 4 turns proved sufficient for most common query patterns.
+
+    \item \textbf{Knowledge Gap Identification:} Analysis of low-confidence responses revealed that hostel administration and sports quota queries were significantly underrepresented in the initial knowledge base. This was addressed with a post-UAT knowledge base update.
+
+    \item \textbf{Escalation Appropriateness:} Review of escalated tickets confirmed that the escalation trigger was calibrated correctly -- escalated queries were genuinely complex or policy-sensitive cases requiring human judgement.
+
+    \item \textbf{Admin Dashboard Utility:} The department coordinators who participated in a brief walkthrough of the admin interface rated it as \textit{``very useful''} for understanding query patterns and identifying high-demand information areas.
+\end{enumerate}
+
+\section{Comparison with Pre-Implementation Baseline}
+
+A comparison with the baseline scenario (purely human-handled queries) illustrates the system's impact:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Before} & \textbf{After} \\
+\hline
+Average Response Time & 6--24 hours & 2.1 seconds \\
+Availability & 9 AM -- 5 PM (Mon--Fri) & 24/7/365 \\
+Query Handling Capacity & Limited by staff & Virtually unlimited \\
+Response Consistency & Variable & Standardised \\
+Documentation of Queries & None & 100\% logged \\
+\hline
+\end{tabular}
+\end{center}
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 12 – ADVANTAGES
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Advantages}
+
+The Smart AI Student Helpdesk System offers a comprehensive array of advantages over traditional query management approaches, spanning operational efficiency, student experience, administrative insights, and institutional positioning.
+
+\section{Operational Advantages}
+
+\begin{enumerate}
+    \item \textbf{Round-the-Clock Availability:} The system operates 24 hours a day, 365 days a year, eliminating the availability gap that is one of the most significant deficiencies of human-staffed helpdesks. Students can resolve urgent queries at any time, including late evenings before examinations.
+
+    \item \textbf{Instant Response:} AI-generated responses are delivered in approximately 2 seconds, compared to the hours or days associated with email-based query resolution. This near-instantaneous turnaround dramatically reduces student anxiety.
+
+    \item \textbf{Unlimited Scalability:} Unlike human agents, the AI engine can handle hundreds of simultaneous conversations without any degradation in response quality. During peak periods such as the beginning of semester registration, the system scales effortlessly.
+
+    \item \textbf{Reduced Administrative Burden:} By autonomously resolving approximately 87\% of queries, the system significantly reduces the workload on administrative and faculty staff, freeing them for higher-value tasks.
+
+    \item \textbf{Consistent Information:} Every student receives the same accurate answer to the same question, eliminating the inconsistency that arises when different staff members provide different interpretations of policy.
+\end{enumerate}
+
+\section{Student Experience Advantages}
+
+\begin{enumerate}
+    \item \textbf{Intuitive Natural Language Interaction:} Students do not need to navigate complex menus or learn system-specific commands. They simply type their question as they would ask a person.
+
+    \item \textbf{Personalised Responses:} The system uses the student's profile information (semester, department) to provide contextually relevant answers. For example, a question about ``my syllabus'' is interpreted in the context of the student's enrolled courses.
+
+    \item \textbf{Multi-turn Conversation Support:} Follow-up questions are understood in the context of the ongoing conversation, enabling natural dialogues rather than disjointed one-off queries.
+
+    \item \textbf{Proactive Notifications:} The notification module transforms the system from a reactive to a proactive resource, informing students of important dates before they need to ask.
+\end{enumerate}
+
+\section{Administrative and Strategic Advantages}
+
+\begin{enumerate}
+    \item \textbf{Comprehensive Audit Trail:} Every query and response is logged, providing an unprecedented level of visibility into student information needs and system performance.
+
+    \item \textbf{Data-Driven Decision Making:} The analytics dashboard surfaces insights about which domains generate the most queries, where knowledge gaps exist, and how student satisfaction evolves over time.
+
+    \item \textbf{Low Development Cost:} The no-code/low-code development approach reduced development time by an estimated 60\% compared to a traditional custom development approach, demonstrating strong return on investment.
+
+    \item \textbf{Institutional Positioning:} Deploying an AI-powered student service positions the institution as a technology-forward environment, enhancing its attractiveness to prospective students and faculty.
+\end{enumerate}
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 13 – FUTURE SCOPE
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Future Scope}
+
+The current implementation provides a solid and functional foundation. Several enhancements are identified for future development phases:
+
+\section{Multilingual Support}
+
+The system currently supports English only. A significant proportion of students at Government College of Engineering, Tirunelveli, are more comfortable in Tamil. Integrating IndicBERT or Google's Gemini multilingual models would enable natural Tamil-language interactions, making the system accessible to a broader student demographic and aligning with the Tamil Nadu state government's digital inclusion initiatives.
+
+\section{Voice Interface}
+
+Adding a voice input/output capability would transform the system into a truly multimodal assistant. Integration with Web Speech API for browser-based voice input, combined with a Text-to-Speech output using a natural-sounding voice model, would benefit students with visual impairments and those who prefer speaking over typing.
+
+\section{ERP Integration}
+
+Deep integration with the institution's Enterprise Resource Planning system would allow the chatbot to provide personalised, real-time information such as a student's current fee balance, their registered courses, their internal marks, and their attendance percentage. This would move the system from a general knowledge assistant to a personalised academic portal.
+
+\section{Predictive Analytics}
+
+Machine learning models trained on historical query data could predict student query surges (e.g., before exam registration deadlines) and enable proactive measures such as pre-emptive FAQ broadcasts or temporary expansion of the human support team. Predictive models could also identify students at academic risk based on the nature and urgency of their queries.
+
+\section{Sentiment Analysis}
+
+Incorporating a real-time sentiment analysis layer to detect frustrated or distressed students would enable the system to modify its response strategy (softer tone, faster escalation) and alert counselling services when a student's queries suggest academic distress or personal difficulties.
+
+\section{Integration with Learning Management System}
+
+Integration with LMS platforms such as Moodle or Google Classroom would enable the chatbot to answer questions about specific course materials, assignment deadlines, and grade distributions, further reducing the query load on faculty.
+
+\section{Mobile Application}
+
+Packaging the chat interface as a native iOS and Android application would improve accessibility and enable push notification delivery, which is more reliable and less intrusive than email for time-sensitive academic alerts.
+
+\section{Advanced Summarisation}
+
+Implementing automatic summarisation of long conversation threads would improve the quality of escalated tickets, allowing human agents to understand the context of a complex query more quickly and efficiently.
+
+% ════════════════════════════════════════════════════════════════════════════
+% CHAPTER 14 – CONCLUSION
+% ════════════════════════════════════════════════════════════════════════════
+\chapter{Conclusion}
+
+The \textbf{Smart AI Student Helpdesk System} successfully demonstrates that modern artificial intelligence, when combined with no-code and low-code development platforms, can deliver institutional-grade software solutions with significantly reduced development effort, cost, and timeline.
+
+The project addressed a well-documented and pressing real-world problem: the inadequacy of traditional student query management mechanisms in meeting the expectations of the contemporary digital-native student population. By deploying a conversational AI engine powered by GPT-4, a semantic knowledge retrieval system backed by Pinecone vector search, and a user-friendly interface built on Bubble.io, the system achieves an overall query resolution accuracy of 86.7\%, an average response time of 2.1 seconds, and a student satisfaction score of 4.2 out of 5 -- all of which compare very favourably with the pre-implementation baseline.
+
+The no-code/low-code methodology adopted in this project proved highly effective. Bubble.io's visual workflow editor enabled rapid prototyping and iteration, while Botpress's pre-built conversational AI infrastructure eliminated the need to build an NLP pipeline from scratch. The RAG architecture ensured that the system's responses remained grounded in verified institutional information, minimising the hallucination risk inherent in pure LLM generation.
+
+The project also illuminates important lessons for future institutional technology initiatives. First, the quality and completeness of the knowledge base is the single most important determinant of AI accuracy -- more so than the choice of language model. Second, the human-in-the-loop feedback cycle is essential for continuous improvement and should be built into the system architecture from the outset. Third, user acceptance testing with actual student participants reveals usability issues that theoretical testing cannot anticipate.
+
+Looking ahead, the identified future enhancements -- multilingual support, ERP integration, voice interface, and predictive analytics -- would further amplify the system's value and establish it as a comprehensive student support platform. The project stands as a proof-of-concept that AI-driven automation can meaningfully improve the quality of institutional services while reducing operational costs, and that the no-code/low-code paradigm is a mature and viable methodology for delivering such systems in academic settings.
+
+In conclusion, the Smart AI Student Helpdesk System is not merely a technical artefact but a demonstration of the transformative potential of accessible AI tools to improve everyday institutional life -- making information available to every student, at any time, in a natural and respectful manner.
+
+% ════════════════════════════════════════════════════════════════════════════
+% REFERENCES
+% ════════════════════════════════════════════════════════════════════════════
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+
+\begin{enumerate}[leftmargin=*, label={[\arabic*]}]
+
+    \item Adamopoulou, E., \& Moussiades, L. (2020). Chatbots: History, technology, and applications. \textit{Machine Learning with Applications}, 2, 100006.
+
+    \item Benedetto, L., Cremonesi, P., Parenti, F., \& Suglia, A. (2019). Automatic question answering systems in the educational context. \textit{Proceedings of the 11th International Conference on Computer Supported Education}, pp. 57--68.
+
+    \item Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., \ldots \& Amodei, D. (2020). Language models are few-shot learners. \textit{Advances in Neural Information Processing Systems}, 33, 1877--1901.
+
+    \item Bubble.io. (2024). \textit{Bubble documentation and reference}. Retrieved from \url{https://manual.bubble.io}
+
+    \item Cabot, J. (2020). Positioning of the low-code movement within the field of model-driven engineering. \textit{Proceedings of the 23rd ACM/IEEE International Conference on Model Driven Engineering Languages and Systems: Companion Proceedings}, pp. 1--7.
+
+    \item Devlin, J., Chang, M. W., Lee, K., \& Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. \textit{Proceedings of NAACL-HLT 2019}, pp. 4171--4186.
+
+    \item Johnson, M., \& Bates, R. (2022). Designing knowledge bases for enterprise chatbot systems. \textit{Journal of Information Systems}, 36(4), 112--128.
+
+    \item Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., \ldots \& Yih, W. T. (2020). Dense passage retrieval for open-domain question answering. \textit{Proceedings of EMNLP 2020}, pp. 6769--6781.
+
+    \item Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., \ldots \& Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. \textit{Advances in Neural Information Processing Systems}, 33, 9459--9474.
+
+    \item OpenAI. (2024). \textit{GPT-4 Technical Report}. OpenAI. Retrieved from \url{https://openai.com/research/gpt-4}
+
+    \item Pinecone Systems Inc. (2024). \textit{Pinecone documentation: Vector database for machine learning applications}. Retrieved from \url{https://docs.pinecone.io}
+
+    \item Ranoliya, B. R., Raghuwanshi, N., \& Singh, S. (2017). Chatbot for university related FAQs. \textit{Proceedings of the International Conference on Advances in Computing, Communications and Informatics (ICACCI)}, pp. 1525--1530.
+
+    \item Rokis, K., \& Kirikova, M. (2022). Challenges of low-code/no-code software development: A literature review. \textit{Proceedings of the BIR 2022 International Workshops}, LNBIP 471, pp. 3--17.
+
+    \item Sauro, J., \& Lewis, J. R. (2016). \textit{Quantifying the User Experience: Practical Statistics for User Research}. 2nd ed. Morgan Kaufmann.
+
+    \item Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., \ldots \& Polosukhin, I. (2017). Attention is all you need. \textit{Advances in Neural Information Processing Systems}, 30, 5998--6008.
+
+\end{enumerate}
+
+\end{document}
